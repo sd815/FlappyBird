@@ -8,10 +8,13 @@ import com.badlogic.gdx.utils.ScreenUtils;
 public class ScreenGame implements Screen {
     MyGdxGame myGdxGame;
     Bird bird;
+    private int tubeCount = 3;
+    private Tube[] tubes;
 
     ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
         bird = new Bird(0,MyGdxGame.SCR_HEIGHT / 2, 10, 250, 200);
+        initTubes();
     }
     @Override
     public void show() {
@@ -23,12 +26,16 @@ public class ScreenGame implements Screen {
         if (Gdx.input.justTouched()) {
             bird.onClick();
         }
+
+        bird.fly();
+        for (Tube tube : tubes) tube.move();
+
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
-        bird.fly();
         ScreenUtils.clear(1, 0, 0, 1);
         myGdxGame.batch.begin();
         bird.draw(myGdxGame.batch);
+        for (Tube tube : tubes) tube.draw(myGdxGame.batch);
         myGdxGame.batch.end();
 
     }
@@ -56,5 +63,15 @@ public class ScreenGame implements Screen {
     @Override
     public void dispose() {
         bird.dispose();
+        for (Tube tube : tubes) {
+            tube.dispose();
+        }
+    }
+    private void initTubes() {
+        tubes = new Tube[tubeCount];
+
+        for (int i = 0; i < tubeCount; i++) {
+            tubes[i] = new Tube(tubeCount, i);
+        }
     }
 }
