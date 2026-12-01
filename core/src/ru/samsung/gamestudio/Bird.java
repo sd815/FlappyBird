@@ -12,6 +12,7 @@ public class Bird {
     private Texture[] framesArray;
     private int width;
     private int height;
+    private int frameCounter;
 
 
     public Bird(int x, int y, int speed, int width, int height){
@@ -41,10 +42,18 @@ public class Bird {
     }
 
     public void draw(Batch batch) {
+        int frameMultiplier = 10;
 
-        batch.draw(texture, x, y);
+        batch.draw(framesArray[frameCounter/frameMultiplier], x, y, width, height);
+        frameCounter++;
+        if (frameCounter == framesArray.length * frameMultiplier) {
+            frameCounter = 0;
+        }
     }
     public void dispose() {
+        for (Texture frame : framesArray) {
+            frame.dispose();
+        }
     }
     void onClick() {
         jump = true;
