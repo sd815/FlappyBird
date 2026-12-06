@@ -10,6 +10,7 @@ public class ScreenGame implements Screen {
     Bird bird;
     private int tubeCount = 3;
     private Tube[] tubes;
+    private boolean isGameOver;
 
     ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
@@ -18,7 +19,7 @@ public class ScreenGame implements Screen {
     }
     @Override
     public void show() {
-
+        isGameOver = false;
     }
 
     @Override
@@ -28,6 +29,10 @@ public class ScreenGame implements Screen {
         }
 
         bird.fly();
+        if (!bird.isInField()) {
+            System.out.println("not in field");
+            isGameOver = true;
+        }
         for (Tube tube : tubes) tube.move();
 
         myGdxGame.camera.update();
@@ -38,6 +43,13 @@ public class ScreenGame implements Screen {
         for (Tube tube : tubes) tube.draw(myGdxGame.batch);
         myGdxGame.batch.end();
 
+        for (Tube tube : tubes) {
+            tube.move();
+            if (tube.isHit(bird)) {
+                System.out.println("hit");
+                isGameOver = true;
+            }
+        }
     }
 
     @Override

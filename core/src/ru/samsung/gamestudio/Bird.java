@@ -1,5 +1,7 @@
 package ru.samsung.gamestudio;
 
+import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
+
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
@@ -58,5 +60,25 @@ public class Bird {
     void onClick() {
         jump = true;
         jumpHeight = maxHeightOfJump + y;
+    }
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
+    public boolean isInField() {
+        if (y + height < 0) return false;
+        if (y > SCR_HEIGHT) return false;
+        return true;
     }
 }

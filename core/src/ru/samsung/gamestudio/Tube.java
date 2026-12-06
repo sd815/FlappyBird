@@ -44,4 +44,11 @@ public class Tube {
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
         }
     }
+    public boolean isHit(Bird bird) {
+        if (bird.getY() <= gapY - gapHeight / 2 && bird.getX() + bird.getWidth() >= x && bird.getX() <= x)
+            return true;
+        if (bird.getY() + bird.getHeight() >= gapY + gapHeight / 2 && bird.getX() + bird.getWidth() >= x && bird.getX() <= x + width)
+            return true;
+        return false;
+    }
 }
