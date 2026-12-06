@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 public class MyGdxGame extends Game {
-	SpriteBatch batch;
+	public SpriteBatch batch;
 	ScreenGame screenGame;
 	public OrthographicCamera camera;
 	public static final int SCR_WIDTH = 1280;

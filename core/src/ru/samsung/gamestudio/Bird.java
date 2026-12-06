@@ -6,8 +6,8 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
 
 public class Bird {
-    int x, y;
-    int speed;
+    private int x, y;
+    private int speed;
     private int jumpHeight;
     private final int maxHeightOfJump = 200;
     private boolean jump;
@@ -23,6 +23,7 @@ public class Bird {
         this.speed = speed;
         this.width = width;
         this.height = height;
+        frameCounter = 0;
 
         framesArray = new Texture[]{
                 new Texture("birdTiles/bird0.png"),
@@ -53,8 +54,8 @@ public class Bird {
         }
     }
     public void dispose() {
-        for (Texture frame : framesArray) {
-            frame.dispose();
+        for (Texture texture : framesArray) {
+            texture.dispose();
         }
     }
     void onClick() {
