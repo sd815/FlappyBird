@@ -18,6 +18,7 @@ public class ScreenGame implements Screen {
     PointCounter pointCounter;
     final int pointCounterMarginTop = 60;
     final int pointCounterMarginRight = 400;
+    public int MovingBackground;
 
 
     ScreenGame(MyGdxGame myGdxGame) {
@@ -58,6 +59,7 @@ public class ScreenGame implements Screen {
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
         myGdxGame.batch.begin();
+        background.draw(myGdxGame.batch);
         bird.draw(myGdxGame.batch);
         for (Tube tube : tubes) {
             tube.draw(myGdxGame.batch);
