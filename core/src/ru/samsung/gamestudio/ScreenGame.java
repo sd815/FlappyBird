@@ -18,7 +18,7 @@ public class ScreenGame implements Screen {
     PointCounter pointCounter;
     final int pointCounterMarginTop = 60;
     final int pointCounterMarginRight = 400;
-    public int MovingBackground;
+    public MovingBackground background;
 
 
     ScreenGame(MyGdxGame myGdxGame) {
@@ -26,6 +26,7 @@ public class ScreenGame implements Screen {
         bird = new Bird(0, SCR_HEIGHT / 2, 10, 250, 200);
         initTubes();
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
+        background = new MovingBackground();
     }
     @Override
     public void show() {
@@ -38,7 +39,7 @@ public class ScreenGame implements Screen {
         if (Gdx.input.justTouched()) {
             bird.onClick();
         }
-
+        background.move();
         bird.fly();
         if (!bird.isInField()) {
             System.out.println("not in field");
