@@ -1,4 +1,4 @@
-package ru.samsung.gamestudio;
+package characters;
 
 import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 import static ru.samsung.gamestudio.MyGdxGame.SCR_WIDTH;

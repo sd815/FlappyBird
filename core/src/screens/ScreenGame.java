@@ -1,12 +1,17 @@
-package ru.samsung.gamestudio;
+package screens;
 
 import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 import static ru.samsung.gamestudio.MyGdxGame.SCR_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.utils.ScreenUtils;
+
+import characters.Bird;
+import characters.Tube;
+import components.MovingBackground;
+import components.PointCounter;
+import ru.samsung.gamestudio.MyGdxGame;
 
 public class ScreenGame implements Screen {
     MyGdxGame myGdxGame;

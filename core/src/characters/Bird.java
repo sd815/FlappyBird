@@ -1,4 +1,4 @@
-package ru.samsung.gamestudio;
+package characters;
 
 import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
 
@@ -58,7 +58,7 @@ public class Bird {
             texture.dispose();
         }
     }
-    void onClick() {
+    public void onClick() {
         jump = true;
         jumpHeight = maxHeightOfJump + y;
     }
