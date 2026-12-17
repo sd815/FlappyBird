@@ -29,7 +29,6 @@ public class ScreenGame implements Screen {
     public ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
         bird = new Bird(10, SCR_HEIGHT / 2, 3, 50, 40);
-        initTubes();
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
         background = new MovingBackground("background/game_bg.png");
     }
@@ -37,6 +36,8 @@ public class ScreenGame implements Screen {
     public void show() {
         gamePoints = 0;
         isGameOver = false;
+        bird.reset(SCR_HEIGHT / 2);
+        initTubes();
     }
 
     @Override
@@ -107,8 +108,10 @@ public class ScreenGame implements Screen {
         }
     }
     private void initTubes() {
+        if (tubes != null) {
+            return;
+        }
         tubes = new Tube[tubeCount];
-
         for (int i = 0; i < tubeCount; i++) {
             tubes[i] = new Tube(tubeCount, i);
         }

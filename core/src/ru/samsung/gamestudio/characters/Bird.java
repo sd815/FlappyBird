@@ -77,9 +77,16 @@ public class Bird {
     public int getHeight() {
         return height;
     }
+    public void setY(int v) {
+        this.y = v;
+    }
     public boolean isInField() {
         if (y + height < 0) return false;
         if (y > SCR_HEIGHT) return false;
         return true;
+    }
+    public void reset(int y) {
+        setY(y);
+        jump = false;
     }
 }

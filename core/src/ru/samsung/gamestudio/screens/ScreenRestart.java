@@ -1,6 +1,8 @@
 package ru.samsung.gamestudio.screens;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
+import com.badlogic.gdx.math.Vector3;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 import ru.samsung.gamestudio.MyGdxGame;
@@ -16,6 +18,7 @@ public class ScreenRestart implements Screen {
     int gamePoints;
 
 
+
     @Override
     public void show() {
 
@@ -28,6 +31,13 @@ public class ScreenRestart implements Screen {
 
     @Override
     public void render(float delta) {
+        if (Gdx.input.justTouched()) {
+            Vector3 touch = myGdxGame.camera.unproject(new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0));
+            if (buttonRestart.isHit((int) touch.x, (int) touch.y)) {
+                myGdxGame.setScreen(myGdxGame.screenGame);
+                return;
+            }
+        }
         ScreenUtils.clear(1, 0, 0, 1);
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
@@ -60,7 +70,8 @@ public class ScreenRestart implements Screen {
 
     @Override
     public void dispose() {
-
-
+        background.dispose();
+        pointCounter.dispose();
+        buttonRestart.dispose();
     }
 }

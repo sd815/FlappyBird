@@ -9,7 +9,7 @@ import ru.samsung.gamestudio.screens.ScreenRestart;
 
 public class MyGdxGame extends Game {
 	public SpriteBatch batch;
-	ScreenGame screenGame;
+	public ScreenGame screenGame;
 	public OrthographicCamera camera;
 	public static final int SCR_WIDTH = 1280;
 	public static final int SCR_HEIGHT = 720;
@@ -30,5 +30,6 @@ public class MyGdxGame extends Game {
 	public void dispose () {
 		screenGame.dispose();
 		batch.dispose();
+		screenRestart.dispose();
 	}
 }
